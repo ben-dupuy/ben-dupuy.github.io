@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LSTM Drive Predictor · Ben Dupuy</title>
+<meta name="author" content="Ben Dupuy">
+<meta name="description" content="A stacked LSTM neural network that predicts whether a college football drive ends in a score, punt or turnover, evaluated on precision and recall.">
+<meta name="keywords" content="LSTM, neural network, college football, drive outcome prediction, precision, recall, TensorFlow, Keras, sports analytics">
+<link rel="stylesheet" href="css/organic.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="nav-brand" href="index.html">Ben Dupuy.</a>
+    <div class="nav-links">
+      <a href="about.html">About</a>
+      <a href="lstm.html" aria-current="page">Drive Predictor</a>
+      <a href="db-acceleration.html">DB Acceleration</a>
+      <a href="marketing.html">Marketing</a>
+      <a class="nav-cta" href="contact.html">Contact</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap">
+
+  <!-- Project intro + headline numbers -->
+  <section class="project-hero">
+    <div class="stack">
+      <span class="tag tag-accent">Project 01 · Deep learning</span>
+      <h1>Predicting how college football drives end</h1>
+      <p class="lead">A stacked LSTM reads the last five drives of a game and predicts whether the next one ends in a score, a punt or a turnover.</p>
+      <div class="row tool-tags"><span class="tag tag-neutral">Python</span><span class="tag tag-neutral">TensorFlow / Keras</span><span class="tag tag-neutral">scikit-learn</span><span class="tag tag-neutral">pandas</span></div>
+    </div>
+    <div class="stats stats-stack">
+      <div class="stat"><b>0.61</b><span>score precision: when it calls a score, it's right 6 times in 10</span></div>
+      <div class="stat"><b>0.75</b><span>punt recall: catches 3 of every 4 drives that end in a punt</span></div>
+      <div class="stat"><b>135,597</b><span>drives modeled</span></div>
+    </div>
+  </section>
+
+  <nav class="page-toc" aria-label="On this page">
+    <a href="#metrics">Why precision &amp; recall</a>
+    <a href="#method">Methodology</a>
+    <a href="#results">Results</a>
+    <a href="#next">Next steps</a>
+  </nav>
+
+  <!-- Why the model is judged on precision and recall -->
+  <section id="metrics" class="callout">
+    <div class="label"><img src="doodle-icons/png/black/xs-and-os-black.png" alt=""><span class="hand">Scoring the model</span></div>
+    <h2>Why precision and recall, not accuracy</h2>
+    <div class="callout-cols">
+      <p>The three outcomes aren't evenly split: turnovers are only 22% of drives. A model can post a respectable accuracy by predicting punts and scores and never calling a turnover, which is exactly the outcome a coach most wants flagged. Accuracy hides that.</p>
+      <dl class="defs">
+        <div><dt>Precision</dt><dd>When the model predicts an outcome, how often is it right?</dd></div>
+        <div><dt>Recall</dt><dd>Of the drives that really ended that way, how many did the model catch?</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Methodology -->
+  <section id="method" class="section stack section-gap">
+    <h2>Methodology</h2>
+    <ol class="method-steps">
+      <li>
+        <h3>Collect drive data</h3>
+        <p>146,147 NCAA drives with 25 columns each: field position, period, score, drive time, plays, yards and how the drive ended.</p>
+      </li>
+      <li>
+        <h3>Simplify the target</h3>
+        <p>26 raw drive results were grouped into three classes. <strong>Score</strong> is a touchdown or made field goal. <strong>Turnover</strong> is an interception, fumble, turnover on downs or missed field goal. <strong>Punt</strong> stays on its own. End-of-half and end-of-game drives were dropped, leaving 135,597.</p>
+      </li>
+      <li>
+        <h3>Engineer game context</h3>
+        <p>13 scaled features per drive, including score differential, distance to goal, a red-zone start flag, the previous drive's points and yards, the offense's running yards-per-drive in that game, a two-minute-drill flag and home field.</p>
+      </li>
+      <li>
+        <h3>Build sequences</h3>
+        <p>Each sample is a 5-drive window ending on the drive being predicted, zero-padded at kickoff so the first drives still count. Games are split 80 / 10 / 10 into train, validation and test with every drive from one game kept in the same set, so the model never sees the game it's tested on.</p>
+      </li>
+      <li>
+        <h3>Train a stacked LSTM</h3>
+        <p>Two LSTM layers (64 and 32 units) feed a dense layer and a 3-way softmax. Class weights based on the square root of inverse frequency push the model to take turnovers seriously without wrecking the other classes. Early stopping watches validation loss.</p>
+      </li>
+      <li>
+        <h3>Iterate</h3>
+        <p>A first version predicting six outcomes plateaued near 40% validation accuracy. Collapsing to three classes and lowering dropout from 0.3 to 0.2 gave the final model.</p>
+      </li>
+    </ol>
+<pre class="code" aria-label="Final model architecture in Keras">model = <span class="k">Sequential</span>([
+  <span class="k">LSTM</span>(64, return_sequences=True, input_shape=(5, 13)),
+  <span class="k">Dropout</span>(0.2), <span class="k">BatchNormalization</span>(),
+  <span class="k">LSTM</span>(32), <span class="k">Dropout</span>(0.2),
+  <span class="k">Dense</span>(32, activation=<span class="s">"relu"</span>),
+  <span class="k">Dense</span>(3, activation=<span class="s">"softmax"</span>)
+])</pre>
+  </section>
+
+  <!-- Results -->
+  <section id="results" class="section stack section-gap">
+    <h2>Results</h2>
+    <p class="lead">On 13,487 held-out drives, the model is dependable on punts and scores and conservative on turnovers: when it does call a turnover it beats the base rate by 2×, but it calls one too rarely.</p>
+
+    <div class="table-wrap">
+      <table class="table data-table">
+        <caption>Test-set precision and recall by outcome</caption>
+        <thead>
+          <tr><th scope="col">Outcome</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">Base rate</th><th scope="col">Test drives</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Punt</th><td>0.61</td><td class="hi">0.75</td><td>0.67</td><td>38.5%</td><td>5,198</td></tr>
+          <tr><th scope="row">Score</th><td class="hi">0.61</td><td>0.65</td><td>0.63</td><td>39.2%</td><td>5,284</td></tr>
+          <tr><th scope="row">Turnover</th><td>0.45</td><td class="lo">0.22</td><td>0.29</td><td>22.3%</td><td>3,005</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Macro average</th><td>0.56</td><td>0.54</td><td>0.53</td><td></td><td>13,487</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="results-grid">
+      <div class="stack">
+        <div class="cm-head">
+          <h3>Confusion matrix</h3>
+          <div class="filters" role="group" aria-label="Confusion matrix view">
+            <button class="btn btn-secondary" type="button" data-view="count" aria-pressed="true">Drives</button>
+            <button class="btn btn-secondary" type="button" data-view="pct" aria-pressed="false">% of actual</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table cm" id="confusion-matrix">
+            <caption>Rows are what happened; columns are what the model predicted. The diagonal is recall.</caption>
+            <thead>
+              <tr><th scope="col">Actual ↓ / Predicted →</th><th scope="col">Punt</th><th scope="col">Score</th><th scope="col">Turnover</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Punt</th><td class="heat-4" data-count="3,892" data-pct="75%">3,892</td><td class="heat-2" data-count="1,003" data-pct="19%">1,003</td><td class="heat-1" data-count="303" data-pct="6%">303</td></tr>
+              <tr><th scope="row">Score</th><td class="heat-2" data-count="1,348" data-pct="26%">1,348</td><td class="heat-4" data-count="3,455" data-pct="65%">3,455</td><td class="heat-1" data-count="481" data-pct="9%">481</td></tr>
+              <tr><th scope="row">Turnover</th><td class="heat-3" data-count="1,111" data-pct="37%">1,111</td><td class="heat-3" data-count="1,242" data-pct="41%">1,242</td><td class="heat-2" data-count="652" data-pct="22%">652</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="stack findings">
+        <h3>What the numbers say</h3>
+        <ul>
+          <li><strong>Dead drives are easy to spot.</strong> Punt recall of 0.75 means the model recognizes most three-and-outs before they happen.</li>
+          <li><strong>Score calls are trustworthy.</strong> Precision of 0.61 against a 39% base rate: a score prediction is about 1.5× more likely to be right than a guess.</li>
+          <li><strong>Turnovers are the weak spot.</strong> Recall of 0.22 means 78% of turnovers are missed, mostly labeled as scores or punts. Drive-level data can't see a tipped pass or a loose ball.</li>
+          <li><strong>But turnover calls still carry signal.</strong> Precision of 0.45 is double the 22% base rate.</li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="figure">
+      <img src="images/lstm-training-curves.png" alt="Two line charts of training and validation accuracy and loss over about 20 epochs. Both curves flatten after roughly 5 epochs, with validation accuracy near 0.60 and loss near 0.90." width="1189" height="490" loading="lazy">
+      <figcaption>Training and validation curves track closely and flatten after about five epochs, so the model isn't overfitting; it has reached what these features can tell it.</figcaption>
+    </figure>
+    <p class="footnote">Overall test accuracy was 59%, well above the 39% a model gets by always predicting the most common outcome. It's reported here for reference only, since it hides how the model does on turnovers.</p>
+  </section>
+
+  <!-- Next steps -->
+  <section id="next" class="split">
+    <div class="stack"><div class="label"><img src="doodle-icons/png/black/hook-arrow-black.png" alt=""><span class="hand">Next steps</span></div><p>Raise turnover recall by adding team strength (Elo ratings), weather and play-by-play detail the drive summary can't capture.</p></div>
+    <div class="stack"><div class="label"><img src="doodle-icons/png/black/spiral-ball-black.png" alt=""><span class="hand">Where it's useful</span></div><p>Coaches and broadcasters get a live read on how a drive is likely to end, with the confidence to trust a "score" or "punt" call.</p></div>
+  </section>
+
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Ben Dupuy · Sports Marketing &amp; Data Analyst</p>
+    <a href="contact.html">Get in touch</a>
+  </div>
+</footer>
+<script src="js/lstm.js"></script>
+</body>
+</html>

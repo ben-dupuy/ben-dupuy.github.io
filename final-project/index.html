@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home · Ben Dupuy</title>
-<meta name="description" content="Ben Dupuy — Sports Marketing & Data Analyst.">
+<meta name="author" content="Ben Dupuy">
+<meta name="description" content="Ben Dupuy, sports marketing and data analyst. Featured work: an LSTM drive-outcome predictor and research on NFL defensive back acceleration.">
+<meta name="keywords" content="sports analytics, sports marketing, data analyst, football, LSTM, player tracking, Ben Dupuy">
 <link rel="stylesheet" href="css/organic.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -14,9 +16,9 @@
     <a class="nav-brand" href="index.html">Ben Dupuy.</a>
     <div class="nav-links">
       <a href="about.html">About</a>
+      <a href="lstm.html">Drive Predictor</a>
+      <a href="db-acceleration.html">DB Acceleration</a>
       <a href="marketing.html">Marketing</a>
-      <a href="analytics.html">Analytics</a>
-      <a href="blog.html">Blog</a>
       <a class="nav-cta" href="contact.html">Contact</a>
     </div>
   </nav>
@@ -28,7 +30,7 @@
       <span class="tag tag-accent-2" style="align-self:flex-start">Sports Marketing &amp; Data Analyst</span>
       <h1>Marketing instincts. Analyst discipline. Built for football.</h1>
       <p class="lead">I'm Ben. I run campaigns and build the models that tell you whether they worked.</p>
-      <div class="row"><a class="btn btn-primary" href="analytics.html">See my work</a><a class="btn btn-secondary" href="#">Résumé</a></div>
+      <div class="row"><a class="btn btn-primary" href="#work">See my work</a><a class="btn btn-secondary" href="#">Résumé</a></div>
     </div>
     <div class="hero-photo">
       <div class="ph ph-circle">Headshot</div>
@@ -40,15 +42,26 @@
     <div class="stack"><div class="label"><img src="doodle-icons/png/black/xs-and-os-black.png" alt=""><span class="hand">The problem</span></div><p>Sports brands sit on mountains of data, and most marketing still runs on gut feel.</p></div>
     <div class="stack"><div class="label"><img src="doodle-icons/png/black/hook-arrow-black.png" alt=""><span class="hand">My approach</span></div><p>Treat every campaign like a play: scout it, call it, review the film.</p></div>
   </section>
-  <section class="section stack" style="gap:28px">
-    <div class="heading-doodle"><h2>Featured: LSTM drive-outcome model</h2><img src="doodle-icons/png/black/spiral-ball-black.png" alt=""></div>
-    <div class="stats"><div class="stat"><b>59%</b><span>test accuracy</span></div><div class="stat"><b>13,487</b><span>drives</span></div><div class="stat"><b>5</b><span>NCAA seasons</span></div></div>
-    <a class="btn btn-ghost" href="analytics.html" style="align-self:flex-start">Read the write-up →</a>
-  </section>
-  <section class="tiles">
-    <a class="tile" href="marketing.html"><div class="ph t-accent">Photo</div><strong>Marketing Experience →</strong></a>
-    <a class="tile" href="analytics.html"><div class="ph t-sage">Photo</div><strong>Sports Analytics →</strong></a>
-    <a class="tile" href="blog.html"><div class="ph">Photo</div><strong>Blog →</strong></a>
+  <!-- Featured projects -->
+  <section id="work" class="section stack section-gap">
+    <div class="heading-doodle"><h2>Featured work</h2><img src="doodle-icons/png/black/spiral-ball-black.png" alt=""></div>
+    <div class="work-cards">
+      <a class="card work-card" href="lstm.html">
+        <div class="work-img"><img src="images/lstm-confusion-matrix.png" alt="Confusion matrix of the LSTM's predictions for punt, score and turnover." width="658" height="547"></div>
+        <span class="card-kicker">Project 01 · Deep learning</span>
+        <span class="card-title">LSTM Drive Predictor</span>
+        <p>A stacked LSTM that predicts whether a college football drive ends in a score, punt or turnover. <span class="work-metric">0.61 score precision · 0.75 punt recall.</span></p>
+        <span class="btn-ghost">Read the write-up →</span>
+      </a>
+      <a class="card work-card" href="db-acceleration.html">
+        <div class="work-img"><img src="images/db-plant-detection.png" alt="Tracking paths from three Combine cut drills with detected plants marked in red." width="1200" height="372"></div>
+        <span class="card-kicker">Project 02 · Player tracking research</span>
+        <span class="card-title">DB Acceleration: Combine vs. Games</span>
+        <p>Do Combine cut drills predict how rookie DBs burst out of a plant in games? <span class="work-metric">Median burst falls 27.7% in games.</span></p>
+        <span class="btn-ghost">Read the write-up →</span>
+      </a>
+    </div>
+    <a class="btn btn-secondary" href="marketing.html" style="align-self:flex-start">See my marketing experience →</a>
   </section>
   <section class="section stack" style="gap:28px">
     <h2>How I work</h2>
@@ -60,5 +73,11 @@
   </section>
 </div>
 </main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Ben Dupuy · Sports Marketing &amp; Data Analyst</p>
+    <a href="contact.html">Get in touch</a>
+  </div>
+</footer>
 </body>
 </html>
