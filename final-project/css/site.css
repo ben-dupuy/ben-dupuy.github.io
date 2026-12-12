@@ -256,3 +256,9 @@ td.hi { background: var(--color-gold-300); color: var(--color-text); font-weight
   .method-steps li { padding: 22px; }
   .figure { padding: 12px; }
 }
+
+/* front-page hint for the football throw (js/football.js) */
+.key-hint { align-self: flex-start; padding: 6px 16px; border-radius: 999px; background: var(--color-gold-200); border: 2px solid var(--color-gold-600); color: var(--color-text); font-family: var(--hand); font-size: 24px; line-height: 1.1; animation: key-hint-bounce 1.6s ease-in-out infinite; }
+@keyframes key-hint-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .key-hint { display: none; } }
+@media (hover: none) and (pointer: coarse) { .key-hint { display: none; } }
