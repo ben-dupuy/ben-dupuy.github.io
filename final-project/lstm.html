@@ -29,9 +29,8 @@
   <!-- Project intro + headline numbers -->
   <section class="project-hero">
     <div class="stack">
-      <span class="tag tag-accent">Project 01 · Deep learning</span>
       <h1>Predicting how college football drives end</h1>
-      <p class="lead">An LSTM predicts whether a drive in a college football game will end in a score, a punt, or a turnover.</p>
+      <p class="lead">I built a deep learning neural network, an LSTM, that predicts whether a drive in a college football game will end in a score, a punt, or a turnover.</p>
       <div class="row tool-tags"><span class="tag tag-neutral">Python</span><span class="tag tag-neutral">TensorFlow / Keras</span><span class="tag tag-neutral">scikit-learn</span><span class="tag tag-neutral">pandas</span></div>
     </div>
     <div class="stats stats-stack">
@@ -66,7 +65,7 @@
     <ol class="method-steps">
       <li>
         <h3>Collect drive data</h3>
-        <p>146,147 NCAA drives with 25 columns each: field position, period, score, drive time, plays, yards and how the drive ended.</p>
+        <p>I pulled drive-level data from <a href="https://collegefootballdata.com" target="_blank" rel="noopener">CollegeFootballData.com</a> through its API, requesting every drive season by season and combining the results into one dataset. That gave 146,147 NCAA drives with 25 columns each: field position, period, score, drive time, plays, yards and how the drive ended.</p>
       </li>
       <li>
         <h3>Simplify the target</h3>
@@ -161,7 +160,7 @@
 
   <!-- Next steps -->
   <section id="next" class="split">
-    <div class="stack"><div class="label"><img src="doodle-icons/png/black/hook-arrow-black.png" alt=""><span class="hand">Next steps</span></div><p>Add team strength (Elo ratings), weather and play-by-play detail to sharpen every prediction further.</p></div>
+    <div class="stack"><div class="label"><img src="doodle-icons/png/black/hook-arrow-black.png" alt=""><span class="hand">Next steps</span></div><p>Add additional variables such as team strength, weather and play-by-play detail to improve the model's capabilities.</p></div>
     <div class="stack"><div class="label"><img src="doodle-icons/png/black/spiral-ball-black.png" alt=""><span class="hand">Where it's useful</span></div><p>Coaches and broadcasters get a live read on how a drive is likely to end, with the confidence to trust a "score" or "punt" call.</p></div>
   </section>
 
