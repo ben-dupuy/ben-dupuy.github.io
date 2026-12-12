@@ -43,7 +43,8 @@ p { margin: 0; text-wrap: pretty; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: center; padding: 64px 0 80px; }
 .hero .stack { gap: 22px; max-width: 560px; }
 .hero-photo { position: relative; width: min(100%, 380px); justify-self: center; }
-.hero-photo .ph { width: 100%; }
+.hero-photo .ph, .hero-photo .headshot { width: 100%; }
+.headshot { border-radius: 50%; aspect-ratio: 1; object-fit: cover; height: auto; }
 .doodle-ball { position: absolute; top: -18px; right: -24px; width: 110px; transform: rotate(14deg); }
 .doodle-arrow { position: absolute; top: 24px; left: -110px; width: 110px; }
 .lead { font-size: 20px; color: var(--color-neutral-700); max-width: 46ch; }
