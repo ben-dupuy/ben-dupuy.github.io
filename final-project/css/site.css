@@ -194,6 +194,9 @@ td.lo { background: var(--color-accent-200); color: var(--color-accent-800); fon
 /* contact */
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: start; padding: 64px 0; }
 .contact .heading-doodle img { width: 72px; transform: rotate(-10deg); }
+.social-icon { display: inline-block; width: 48px; border-radius: 8px; transition: transform .2s; }
+.social-icon:hover { transform: translateY(-3px); }
+.social-icon:focus-visible { outline: 3px solid var(--color-neutral-600); outline-offset: 3px; }
 .contact-form { background: var(--color-surface); border-radius: calc(var(--radius-lg) * 1.4); padding: 36px; display: flex; flex-direction: column; gap: 18px; }
 .contact-form .field { display: flex; flex-direction: column; gap: 6px; }
 .contact-form .input { background: var(--color-bg); font-size: 16px; min-height: 46px; }
