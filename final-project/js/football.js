@@ -4,6 +4,20 @@
   // Skip the effect for people who ask for less motion.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+  // Pop-up tip on the front page: shown until the visitor closes it.
+  const hint = document.querySelector('.key-hint');
+  if (hint) {
+    let dismissed = false;
+    try { dismissed = localStorage.getItem('keyHintDismissed') === '1'; } catch (e) {}
+    if (!dismissed) {
+      hint.hidden = false;
+      hint.querySelector('.key-hint-close').addEventListener('click', function () {
+        hint.hidden = true;
+        try { localStorage.setItem('keyHintDismissed', '1'); } catch (e) {}
+      });
+    }
+  }
+
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const MAX_BALLS = 8; // cap how many can be in the air at once
   const BALL_W = 56;

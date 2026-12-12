@@ -258,7 +258,12 @@ td.hi { background: var(--color-gold-300); color: var(--color-text); font-weight
 }
 
 /* front-page hint for the football throw (js/football.js) */
-.key-hint { align-self: flex-start; padding: 6px 16px; border-radius: 999px; background: var(--color-gold-200); border: 2px solid var(--color-gold-600); color: var(--color-text); font-family: var(--hand); font-size: 24px; line-height: 1.1; animation: key-hint-bounce 1.6s ease-in-out infinite; }
-@keyframes key-hint-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.key-hint { position: fixed; right: 24px; bottom: 24px; z-index: 1000; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 48px); padding: 12px 12px 12px 20px; border-radius: 16px; background: var(--color-gold-200); border: 2px solid var(--color-gold-600); color: var(--color-text); box-shadow: 0 8px 24px rgba(0,0,0,.15); animation: key-hint-in .35s ease-out; }
+.key-hint[hidden] { display: none; }
+.key-hint p { margin: 0; font-family: var(--hand); font-size: 24px; line-height: 1.1; }
+.key-hint-close { flex: none; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--color-text); font-size: 24px; line-height: 1; cursor: pointer; }
+.key-hint-close:hover { background: color-mix(in srgb, var(--color-gold-600) 20%, transparent); }
+.key-hint-close:focus-visible { outline: 2px solid var(--color-gold-600); outline-offset: 2px; }
+@keyframes key-hint-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .key-hint { display: none; } }
 @media (hover: none) and (pointer: coarse) { .key-hint { display: none; } }
