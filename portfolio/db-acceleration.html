@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (Google Tag Manager / Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56TM4ZTV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>DB Acceleration: Combine vs. Games · Ben Dupuy</title>
+<meta name="author" content="Ben Dupuy">
+<meta name="description" content="Research comparing how NFL rookie defensive backs accelerate out of sharp cuts at the Combine versus in real games, using player-tracking data.">
+<meta name="keywords" content="NFL Combine, defensive backs, acceleration, player tracking, Big Data Bowl, cut drills, sports analytics, Python">
+<!-- Favicon and Apple Touch Icon -->
+<link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/organic.css">
+<link rel="stylesheet" href="css/site.css?v=6">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="nav-brand" href="index.html">Ben Dupuy <span class="nav-tagline">Sports Data Analyst</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="lstm.html">Drive Predictor</a>
+      <a href="db-acceleration.html" aria-current="page">DB Acceleration</a>
+      <a class="nav-cta" href="contact.html">Contact</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap">
+
+  <!-- Project intro + headline numbers -->
+  <section class="project-hero">
+    <div class="stack">
+      <h1>Do Combine cut drills predict game burst?</h1>
+      <p class="lead">Comparing how 66 NFL rookie defensive backs accelerate out of sharp cuts at the Combine versus in real games. I am working on publishing this research in an academic journal.</p>
+    </div>
+    <div class="stats stats-stack stats-sage">
+      <div class="stat"><b>&minus;27.7%</b><span>median drop in burst from Combine to games</span></div>
+      <div class="stat"><b>1 of 66</b><span>DBs was faster out of cuts in games</span></div>
+      <div class="stat"><b>&rho; = 0.12</b><span>Combine rank barely tracks game rank (p = 0.33)</span></div>
+    </div>
+  </section>
+
+  <nav class="page-toc" aria-label="On this page">
+    <a href="#question">The question</a>
+    <a href="#method">Methodology</a>
+    <a href="#results">Results</a>
+    <a href="#takeaways">Takeaways</a>
+  </nav>
+
+  <!-- Research question -->
+  <section id="question" class="callout callout-sage">
+    <div class="label"><img src="images/doodles/speed-lines.png" alt=""><span class="hand">The question</span></div>
+    <h2>Why burst out of a cut matters</h2>
+    <div class="callout-cols">
+      <p>A defensive back mirrors a receiver, reads the route, then plants a foot and drives toward the ball. A slow burst out of that plant means an open receiver, a late break or a missed tackle.</p>
+      <p>Teams lean on Combine cut drills to judge that skill. This study asks whether those drills tell you how a rookie DB actually accelerates out of sharp cuts once the games count.</p>
+    </div>
+  </section>
+
+  <!-- Methodology -->
+  <section id="method" class="section stack section-gap">
+    <h2>Methodology</h2>
+    <ol class="method-steps">
+      <li>
+        <h3>Gather two tracking datasets</h3>
+        <p>Combine: three cut drills (box, Teryl Austin 2, and backpedal with a 90° break) for 122 DBs from Big Data Bowl 2027. Games: 2023–25 regular-season tracking, 6.05M frames and 84,531 player-plays for 118 DBs, limited to the first 8 seconds after the snap.</p>
+      </li>
+      <li>
+        <h3>Detect every plant</h3>
+        <p>One Python detector runs on both datasets. The plant is the player's speed minimum. Turn angle compares the direction of travel 0.8 s before and after it, and only turns of 60° or more count.</p>
+      </li>
+      <li>
+        <h3>Measure burst</h3>
+        <p>Burst is the speed gained from the plant to peak speed within 1.0 s, divided by the time it took, in yards per second squared.</p>
+      </li>
+      <li>
+        <h3>Compare like with like</h3>
+        <p>Combine and game cuts are matched by turn-angle bin and entry speed, leaving 66 DBs with both. A Wilcoxon signed-rank test checks the drop; a Spearman correlation checks whether Combine rank predicts game rank.</p>
+      </li>
+    </ol>
+
+    <figure class="figure">
+      <img src="images/db-plant-detection.png" alt="Three path plots of one real rep per Combine drill. The backpedal and 90-degree break shows a rounded turn with no plant detected. Teryl Austin Drill 2 shows one plant at a 170-degree reversal. The box drill shows three plants at 101, 106 and 112 degrees." width="1200" height="372" loading="lazy">
+      <figcaption>The detector on one real rep per drill. Blue dots are tracking frames, the black square is the start and red dots are detected plants with their turn angle.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Results -->
+  <section id="results" class="section stack section-gap">
+    <h2>Results</h2>
+    <p class="lead">On matched turns, rookie DBs re-accelerated a median 27.7% slower in games than at the Combine. Game cuts lose 21–41% of Combine burst at every turn angle.</p>
+
+    <div class="table-wrap">
+      <table class="table data-table">
+        <caption>Median acceleration out of the plant, Combine vs. rookie-year games, matched on entry speed</caption>
+        <thead>
+          <tr><th scope="col">Turn angle</th><th scope="col">Combine turns</th><th scope="col">Game turns</th><th scope="col">Combine burst</th><th scope="col">Game burst</th><th scope="col">Pooled drop</th><th scope="col">Per-DB drop</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">60–90°</th><td>53</td><td>2,283</td><td>2.82 yd/s²</td><td>1.59 yd/s²</td><td class="lo">&minus;44%</td><td>&minus;34%</td></tr>
+          <tr><th scope="row">90–120°</th><td>312</td><td>2,778</td><td>2.77 yd/s²</td><td>2.17 yd/s²</td><td>&minus;22%</td><td>&minus;21%</td></tr>
+          <tr><th scope="row">120–150°</th><td>39</td><td>1,852</td><td>3.58 yd/s²</td><td>2.62 yd/s²</td><td>&minus;27%</td><td>&minus;23%</td></tr>
+          <tr><th scope="row">150–180°</th><td>103</td><td>1,282</td><td>4.73 yd/s²</td><td>2.94 yd/s²</td><td>&minus;38%</td><td class="lo">&minus;41%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="finding-cards">
+      <li><b>&minus;26.6%</b><span>Drop after the throw, when effort is highest: nearly the same gap.</span></li>
+      <li><b>4.7 &rarr; 2.9</b><span>yd/s² on full reversals, the largest fall of any angle.</span></li>
+      <li><b>~2.0</b><span>yd/s² in games for the 5 biggest drops, all cornerbacks with standout Combine bursts.</span></li>
+      <li><b>&minus;0.04%</b><span>per week from Week 1 to 18 (45 DBs): no in-season improvement.</span></li>
+    </ul>
+  </section>
+
+  <!-- Conclusion -->
+  <section id="takeaways" class="split split-sage">
+    <div class="stack"><div class="label"><img src="images/doodles/xs-and-os.png" alt=""><h2 class="hand">Conclusion</h2></div><p>Combine cut numbers overstate game burst and don't rank rookie DBs the way games do (Spearman &rho; = 0.12, not significant across 66 DBs).</p></div>
+    <div class="stack"><div class="label"><img src="images/doodles/hook-arrow.png" alt=""><h2 class="hand">For NFL teams</h2></div><p>Use game tracking as the baseline. Cut metrics from games flag early when a DB hesitates out of a plant or takes poor tackling angles, so coaches can plan leverage and recovery work and raise the return on draft picks.</p></div>
+  </section>
+
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Ben Dupuy · Sports Analyst</p>
+    <div class="footer-links">
+      <a href="mailto:benjamin.m.dupuy@gmail.com">benjamin.m.dupuy@gmail.com</a>
+      <a href="contact.html">Get in touch</a>
+    </div>
+  </div>
+</footer>
+<script src="js/football.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (Google Tag Manager / Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56TM4ZTV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Home · Ben Dupuy</title>
+<meta name="author" content="Ben Dupuy">
+<meta name="description" content="Ben Dupuy, data-driven sports analyst. Featured work: an LSTM drive-outcome predictor and research on NFL defensive back acceleration.">
+<meta name="keywords" content="sports analytics, sports marketing, data analyst, football, LSTM, player tracking, Ben Dupuy">
+<!-- Favicon and Apple Touch Icon -->
+<link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/organic.css">
+<link rel="stylesheet" href="css/site.css?v=6">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="nav-brand" href="index.html">Ben Dupuy <span class="nav-tagline">Sports Data Analyst</span></a>
+    <div class="nav-links">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="lstm.html">Drive Predictor</a>
+      <a href="db-acceleration.html">DB Acceleration</a>
+      <a class="nav-cta" href="contact.html">Contact</a>
+    </div>
+  </nav>
+</header>
+<main>
+<div class="wrap">
+  <section class="hero">
+    <div class="stack">
+      <h1>Data-Driven Sports Analyst</h1>
+      <p class="lead">I'm Ben, an experienced data analyst seeking a role in sports analytics.</p>
+      <a class="btn btn-primary btn-lg" href="contact.html">Contact</a>
+    </div>
+    <div class="hero-photo">
+      <img class="headshot" src="images/headshot.jpg" alt="Headshot of Ben Dupuy" width="800" height="800">
+      <img class="doodle-ball" src="images/doodles/football-laces-top.png" alt="">
+      <img class="doodle-arrow" src="images/doodles/curved-arrow.png" alt="">
+    </div>
+  </section>
+  <!-- Featured projects -->
+  <section id="work" class="section stack section-gap">
+    <div class="heading-doodle"><h2>Featured work</h2><img src="images/doodles/spiral-ball.png" alt=""></div>
+    <div class="work-cards">
+      <a class="card work-card" href="lstm.html">
+        <div class="work-img"><img src="images/lstm-confusion-matrix.png" alt="Confusion matrix of the LSTM's predictions for punt, score and turnover." width="658" height="547"></div>
+        <span class="card-kicker">Project 01 · Deep learning</span>
+        <span class="card-title">LSTM Drive Predictor</span>
+        <p>A stacked LSTM that predicts whether a college football drive ends in a score, punt or turnover. <span class="work-metric">0.61 score precision · 0.75 punt recall.</span></p>
+        <span class="btn-ghost">Read the write-up →</span>
+      </a>
+      <a class="card work-card" href="db-acceleration.html">
+        <div class="work-img"><img src="images/db-plant-detection.png" alt="Tracking paths from three Combine cut drills with detected plants marked in red." width="1200" height="372"></div>
+        <span class="card-kicker">Project 02 · Player tracking research</span>
+        <span class="card-title">DB Acceleration: Combine vs. Games</span>
+        <p>Do Combine cut drills predict how rookie DBs burst out of a plant in games? <span class="work-metric">Median burst falls 27.7% in games.</span></p>
+        <span class="btn-ghost">Read the write-up →</span>
+      </a>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Ben Dupuy · Sports Analyst</p>
+    <div class="footer-links">
+      <a href="mailto:benjamin.m.dupuy@gmail.com">benjamin.m.dupuy@gmail.com</a>
+      <a href="contact.html">Get in touch</a>
+    </div>
+  </div>
+</footer>
+<div class="key-hint" role="dialog" aria-label="Tip" hidden>
+  <p>press any key to sling the rock <span aria-hidden="true">🏈</span></p>
+  <button class="key-hint-close" type="button" aria-label="Close tip">&times;</button>
+</div>
+<script src="js/football.js"></script>
+</body>
+</html>

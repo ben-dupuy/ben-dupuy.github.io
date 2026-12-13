@@ -1,0 +1,188 @@
+/* Base styles: color, font and spacing variables, plus shared components (buttons, forms, cards, tags, nav, tables). */
+@import url('https://fonts.googleapis.com/css2?family=Caprasimo:wght@400&family=Figtree:wght@400;600;700&display=swap');
+
+:root {
+  /* Gridiron palette — field green, chalk, laces gold, leather brown.
+     Every text pairing meets WCAG AA (4.5:1); every edge that separates a
+     surface from the page meets the 3:1 non-text minimum. */
+  --color-bg: #f7f6f2;          /* chalk */
+  --color-surface: #ffffff;
+  --color-text: #1d2015;
+  --color-accent: #6b352f;      /* leather */
+  --color-accent-2: #5a6e3a;    /* field green */
+  --color-gold: #cfb97a;        /* laces — fills and dark-ground highlights only */
+  --color-divider: #8a8983;     /* 3:1 against chalk and white */
+  --color-edge: #6c6b65;        /* card and panel outlines */
+  --color-neutral-100: #f7f6f2;
+  --color-neutral-200: #ecebe5;
+  --color-neutral-300: #dcdcd6;
+  --color-neutral-400: #b9b8b1;
+  --color-neutral-500: #8a8983;
+  --color-neutral-600: #6c6b65;
+  --color-neutral-700: #52514c;
+  --color-neutral-800: #3a3935;
+  --color-neutral-900: #24231f;
+  --color-accent-100: #f8ece9;
+  --color-accent-200: #eccfc9;
+  --color-accent-300: #d9a59b;
+  --color-accent-400: #bd7a6d;
+  --color-accent-500: #9a5446;
+  --color-accent-600: #823f36;
+  --color-accent-700: #6b352f;
+  --color-accent-800: #52271f;
+  --color-accent-900: #381a15;
+  --color-accent-2-100: #eef2e4;
+  --color-accent-2-200: #d9e3c4;
+  --color-accent-2-300: #b9ca98;
+  --color-accent-2-400: #94a86e;
+  --color-accent-2-500: #72874d;
+  --color-accent-2-600: #5a6e3a;
+  --color-accent-2-700: #46572c;
+  --color-accent-2-800: #33401f;
+  --color-accent-2-900: #212a14;
+  --color-gold-100: #faf5e6;
+  --color-gold-200: #f0e4bf;
+  --color-gold-300: #e2d199;
+  --color-gold-400: #cfb97a;
+  --color-gold-500: #b09a59;
+  --color-gold-600: #8a7840;
+  --color-gold-700: #66582d;
+  --color-gold-800: #463c1e;
+  --font-heading: "Caprasimo", system-ui, sans-serif;
+  --font-heading-weight: 400;
+  --font-body: "Figtree", system-ui, sans-serif;
+  --space-1: 4.4px;
+  --space-2: 8.8px;
+  --space-3: 13.2px;
+  --space-4: 17.6px;
+  --space-6: 26.4px;
+  --space-8: 35.2px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+
+  /* shadows */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #24231f 14%, transparent);
+  --shadow-md: 0 3px 10px color-mix(in srgb, #24231f 16%, transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #24231f 22%, transparent);
+}
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
+
+/* ===== Components ===== */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 15px; line-height: 1.55; font-weight: 400; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 var(--space-2);
+}
+h1 { font-size: 42px; }
+h2 { font-size: 32px; }
+h3 { font-size: 25px; }
+h4 { font-size: 20px; }
+h5 { font-size: 16px; }
+h6 { font-size: 13px; }
+h6 { letter-spacing: 0.08em; text-transform: uppercase; }
+p { margin: 0 0 var(--space-3); }
+a { color: var(--color-accent); text-underline-offset: 3px; }
+img { display: block; max-width: 100%; }
+figure { margin: 0; }
+figcaption {
+  font-size: 11px; margin-top: var(--space-1);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+
+/* — buttons — */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; text-decoration: none;
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 14px; line-height: 1.2; color: var(--color-text);
+  background: transparent; border: 1px solid transparent;
+  padding: var(--space-2) calc(var(--space-3) * 1.2);
+  border-radius: var(--radius-md);
+}
+.btn svg { display: block; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--color-accent); color: var(--color-bg); }
+.btn-primary:hover { background: var(--color-accent-600); }
+.btn-primary:active { background: var(--color-accent-700); }
+.btn-secondary { border-color: var(--color-divider); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.btn-secondary:active { background: color-mix(in srgb, var(--color-text) 14%, transparent); }
+.btn-ghost { color: var(--color-accent); padding-inline: var(--space-1); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+.btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.btn-block { width: 100%; margin-top: var(--space-2); }
+
+/* — forms — */
+.field > label {
+  display: block; font-size: 12px; margin-bottom: 5px;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+.input {
+  width: 100%; min-height: 36px; padding: 6px 10px; font: inherit;
+  font-size: 14px; color: var(--color-text); caret-color: var(--color-accent);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+}
+.input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
+.input:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
+textarea.input { min-height: 90px; resize: vertical; }
+
+/* — cards — */
+.card {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface);
+}
+.card-kicker { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); }
+.card-title {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 17px; line-height: 1.2;
+}
+
+/* — tags — */
+.tag {
+  display: inline-flex; align-items: center; font-size: 11px;
+  letter-spacing: 0.02em; padding: 3px 10px;
+  border-radius: calc(var(--radius-md) * 0.75);
+}
+.tag-neutral { background: var(--color-neutral-100); color: var(--color-neutral-800); }
+
+/* — navigation — */
+.nav {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: none;
+}
+.nav-brand {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 18px; margin-right: auto;
+}
+.nav a { color: inherit; text-decoration: none; font-size: 14px; }
+.nav a:hover, .nav a[aria-current='page'] { color: var(--color-accent); }
+
+/* — tables — */
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th {
+  text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  padding: var(--space-2); border-bottom: 1px solid var(--color-divider);
+}
+.table td {
+  padding: var(--space-2);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+.table tbody tr:hover { background: color-mix(in srgb, var(--color-text) 4%, transparent); }
+
+/* rounded corners; small controls are pill-shaped */
+.card { border-radius: calc(var(--radius-lg) * 1.15); }
+.btn, .tag, .input { border-radius: 999px; }
+.input { padding-inline: 14px; }
