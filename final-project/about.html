@@ -19,13 +19,14 @@
 <link rel="icon" type="image/png" sizes="16x16" href="images/icons/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/organic.css">
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=4">
 </head>
 <body>
 <header class="site-header">
   <nav class="nav" aria-label="Main">
-    <a class="nav-brand" href="index.html">Ben Dupuy</a>
+    <a class="nav-brand" href="index.html">Ben Dupuy <span class="nav-tagline">Sports Data Analyst</span></a>
     <div class="nav-links">
+      <a href="index.html">Home</a>
       <a href="about.html" aria-current="page">About</a>
       <a href="lstm.html">Drive Predictor</a>
       <a href="db-acceleration.html">DB Acceleration</a>
@@ -36,13 +37,13 @@
 </header>
 <main>
 <div class="wrap">
-  <section class="about-intro stack" style="gap:20px">
+  <section class="about-intro stack gap-20">
     <h1>About me</h1>
     <p class="lead">I'm a graduate student at Utah State University's Jon M. Huntsman School of Business, completing my master's in Management Information Systems. I'm skilled in Python, data analysis and machine learning, and I like turning raw data into answers people can act on. My coursework in regression, advanced machine learning, Tableau and database management sits on top of a marketing degree, so I am also capable of explaining what a model means to the people who have to use it.</p>
     <p>Sports is all about passion, especially gridiron football. The questions I find most interesting are football questions: how drives unfold, what makes a defensive back break on the ball, and which numbers actually predict what happens on the field. Analytics lets me bring that passion to work, and I want to do it for a team that makes decisions with data.</p>
     <p>Right now I'm submitting my research, "Comparing Combine and In-Game Acceleration Profiles of NFL Rookie Defensive Backs," for publication in an academic journal. Using player-tracking data, I compared how rookie DBs accelerate out of sharp cuts in Combine drills with how they do it in real games. <a href="db-acceleration.html">Read the write-up</a>.</p>
   </section>
-  <section class="toolkit stack" style="gap:24px">
+  <section class="toolkit stack gap-24">
     <h2>Toolkit</h2>
     <div class="skill-groups">
       <div><h3>Machine learning</h3><div class="row skill-tags"><span class="tag tag-neutral">Python</span><span class="tag tag-neutral">TensorFlow / Keras</span><span class="tag tag-neutral">scikit-learn</span><span class="tag tag-neutral">XGBoost</span><span class="tag tag-neutral">LSTM &amp; RNN</span><span class="tag tag-neutral">CNN &amp; transfer learning</span><span class="tag tag-neutral">Time series forecasting</span><span class="tag tag-neutral">Feature engineering</span><span class="tag tag-neutral">Model evaluation</span><span class="tag tag-neutral">Supervised &amp; unsupervised learning</span></div></div>
@@ -59,7 +60,7 @@
       <div><span class="year">2023</span><span>Brand Strategy &amp; Naming Intern · Tanj Branding Agency<small>I led a competitive brand audit and turned social media metrics into recommendations for website lead conversion.</small></span></div>
     </div>
   </section>
-  <section class="stack" style="padding-bottom:40px">
+  <section class="stack pad-bottom-40">
     <h2>Education</h2>
     <div class="timeline">
       <div><span class="year">2027</span><span>Master of Management Information Systems · Utah State University, Huntsman School of Business<small>Expected May 2027. Regression &amp; Machine Learning for Analytics, Advanced Machine Learning, Data Visualization with Tableau, Database Management.</small></span></div>
@@ -71,7 +72,10 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>&copy; 2026 Ben Dupuy · Sports Analyst</p>
-    <a href="contact.html">Get in touch</a>
+    <div class="footer-links">
+      <a href="mailto:benjamin.m.dupuy@gmail.com">benjamin.m.dupuy@gmail.com</a>
+      <a href="contact.html">Get in touch</a>
+    </div>
   </div>
 </footer>
 <script src="js/football.js"></script>

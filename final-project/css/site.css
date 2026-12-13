@@ -26,8 +26,10 @@ p { margin: 0; text-wrap: pretty; }
 
 /* header */
 .site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--color-bg) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 3px solid var(--color-accent-2-600); }
-.site-header .nav { max-width: var(--wrap); margin: 0 auto; padding: 18px 28px; }
-.site-header .nav-brand { font-size: 24px; text-decoration: none; color: var(--color-text); }
+.site-header .nav { max-width: var(--wrap); margin: 0 auto; padding: 18px 28px; flex-wrap: wrap; row-gap: 12px; }
+.site-header .nav-brand { font-size: 24px; line-height: 1.1; text-decoration: none; color: var(--color-text); display: flex; flex-direction: column; white-space: nowrap; }
+/* tagline under the logo */
+.nav-tagline { font-family: var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-neutral-700); }
 .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .nav-links a { padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--color-text); font-weight: 600; font-size: 15px; }
 .nav-links a:hover { background: var(--color-gold-300); color: var(--color-text); }
@@ -222,6 +224,7 @@ td.hi { background: var(--color-gold-300); color: var(--color-text); font-weight
 .site-footer a:link, .site-footer a:visited { color: var(--color-gold-300); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 15px; }
 .footer-inner a { font-weight: 600; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 
 /* contact */
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: start; padding: 64px 0; }
@@ -267,3 +270,10 @@ td.hi { background: var(--color-gold-300); color: var(--color-text); font-weight
 @keyframes key-hint-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .key-hint { display: none; } }
 @media (hover: none) and (pointer: coarse) { .key-hint { display: none; } }
+
+/* spacing helpers (kept last so they override the layout rules above) */
+.gap-20 { gap: 20px; }
+.gap-24 { gap: 24px; }
+.gap-32 { gap: 32px; }
+.pad-bottom-40 { padding-bottom: 40px; }
+.headshot-sm { width: 160px; }

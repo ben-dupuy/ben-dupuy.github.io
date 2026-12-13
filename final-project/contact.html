@@ -19,13 +19,14 @@
 <link rel="icon" type="image/png" sizes="16x16" href="images/icons/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/organic.css">
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=4">
 </head>
 <body>
 <header class="site-header">
   <nav class="nav" aria-label="Main">
-    <a class="nav-brand" href="index.html">Ben Dupuy</a>
+    <a class="nav-brand" href="index.html">Ben Dupuy <span class="nav-tagline">Sports Data Analyst</span></a>
     <div class="nav-links">
+      <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="lstm.html">Drive Predictor</a>
       <a href="db-acceleration.html">DB Acceleration</a>
@@ -37,11 +38,14 @@
 <main>
 <div class="wrap">
   <section class="contact">
-    <div class="stack" style="gap:24px">
-      <div class="heading-doodle"><h1>Let's talk!</h1><img src="doodle-icons/png/black/football-laces-top-black.png" alt=""></div>
+    <div class="stack gap-24">
+      <div class="heading-doodle"><h1>Let's talk!</h1><img src="images/doodles/football-laces-top.png" alt=""></div>
       <p class="lead">I'm actively seeking a role in sports analytics.</p>
-      <img class="headshot" src="images/headshot.jpg" alt="Headshot of Ben Dupuy" width="800" height="800" style="width:160px">
-      <a class="social-icon" href="https://www.linkedin.com/in/bendupuy/" target="_blank" rel="noopener" aria-label="Ben Dupuy on LinkedIn"><img src="images/linkedin.png" alt="" width="48" height="48"></a>
+      <img class="headshot headshot-sm" src="images/headshot.jpg" alt="Headshot of Ben Dupuy" width="800" height="800">
+      <div class="row social-links">
+        <a class="social-icon" href="https://www.linkedin.com/in/bendupuy/" target="_blank" rel="noopener" aria-label="Ben Dupuy on LinkedIn"><img src="images/linkedin.png" alt="" width="48" height="48"></a>
+        <a class="social-icon" href="mailto:benjamin.m.dupuy@gmail.com" aria-label="Email Ben Dupuy at benjamin.m.dupuy@gmail.com"><img src="images/email.svg" alt="" width="48" height="48"></a>
+      </div>
     </div>
     <form class="contact-form" action="#" method="post">
       <div class="field"><label for="n">Name</label><input class="input" id="n" name="name" required></div>
@@ -57,7 +61,10 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>&copy; 2026 Ben Dupuy · Sports Analyst</p>
-    <a href="contact.html">Get in touch</a>
+    <div class="footer-links">
+      <a href="mailto:benjamin.m.dupuy@gmail.com">benjamin.m.dupuy@gmail.com</a>
+      <a href="contact.html">Get in touch</a>
+    </div>
   </div>
 </footer>
 <script src="js/contact.js"></script>
