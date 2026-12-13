@@ -229,6 +229,8 @@ td.hi { background: var(--color-gold-300); color: var(--color-text); font-weight
 /* contact */
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: start; padding: 64px 0; }
 .contact .heading-doodle img { width: 72px; transform: rotate(-10deg); }
+/* LinkedIn + email icons, centered under the 160px contact headshot */
+.social-links { width: 160px; justify-content: center; }
 .social-icon { display: inline-block; width: 48px; border-radius: 8px; transition: transform .2s; }
 .social-icon:hover { transform: translateY(-3px); }
 .social-icon:focus-visible { outline: 3px solid var(--color-neutral-600); outline-offset: 3px; }
