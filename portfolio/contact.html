@@ -18,13 +18,17 @@
 <link rel="icon" type="image/png" sizes="16x16" href="images/icons/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/organic.css">
-<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=7">
 </head>
 <body>
 <header class="site-header">
   <nav class="nav" aria-label="Main">
     <a class="nav-brand" href="index.html">Ben Dupuy <span class="nav-tagline">Sports Data Analyst</span></a>
-    <div class="nav-links">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="nav-toggle-label">Menu</span>
+    </button>
+    <div class="nav-links" id="nav-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="lstm.html">Drive Predictor</a>
@@ -66,6 +70,7 @@
   </div>
 </footer>
 <script src="js/contact.js"></script>
+<script src="js/nav.js"></script>
 <script src="js/football.js"></script>
 </body>
 </html>
